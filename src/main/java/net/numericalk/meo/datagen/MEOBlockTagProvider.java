@@ -15,6 +15,8 @@ import net.numericalk.meo.blocks.MEOBlockItemIds;
 import java.util.concurrent.CompletableFuture;
 
 public class MEOBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
+    public static final TagKey<Block> FERTILE_SOILS = TagKey.create(Registries.BLOCK, MorsEstOptio.id("fertile_soils"));
+
     public static final TagKey<Block> WOOD_BLOCKS = TagKey.create(Registries.BLOCK, MorsEstOptio.id("wood_blocks"));
     public static final TagKey<Block> STONE_ORES = TagKey.create(Registries.BLOCK, MorsEstOptio.id("stone_ores"));
     public static final TagKey<Block> DEEPSLATE_ORES = TagKey.create(Registries.BLOCK, MorsEstOptio.id("deepslate_ores"));
@@ -31,6 +33,9 @@ public class MEOBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        builder(FERTILE_SOILS)
+                .add(BlockItemIds.GRASS_BLOCK)
+                .add(BlockItemIds.FARMLAND);
         builder(TOXIC_BLOCKS)
                 .add(BlockItemIds.SULFUR)
                 .add(BlockItemIds.CINNABAR)

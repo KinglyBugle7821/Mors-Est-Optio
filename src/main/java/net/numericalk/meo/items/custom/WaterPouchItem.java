@@ -57,6 +57,17 @@ public class WaterPouchItem extends Item {
     }
 
     @Override
+    public boolean isBarVisible(ItemStack stack) {
+        return true;
+    }
+
+    @Override
+    public int getBarWidth(ItemStack stack) {
+        float currentWater = stack.getOrDefault(MEOComponents.WATER_AMOUNT, 0.0f);
+        return Math.round(0.13f * currentWater);
+    }
+
+    @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         BlockHitResult hitResult = Item.getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);

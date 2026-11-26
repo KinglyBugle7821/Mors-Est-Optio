@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "mors-est-optio:block/wild_potato_stage2"
+  }
+}

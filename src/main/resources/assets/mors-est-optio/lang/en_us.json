@@ -31,6 +31,9 @@
   "block.mors-est-optio.reed": "Reed",
   "block.mors-est-optio.tall_reed": "Tall Reed",
 
+  "block.mors-est-optio.wild_potato": "Wild Potato",
+  "block.mors-est-optio.wild_carrot": "Wild Carrot",
+
   "item.mors-est-optio.clay_lump": "Clay Lump",
   "item.mors-est-optio.reed_bundle": "Reed Bundle",
   "block.mors-est-optio.loose_stone": "Loose Stone",
@@ -48,6 +51,7 @@
   "item.mors-est-optio.soul_clump": "Soul Clump",
 
   "item.mors-est-optio.flint_flake": "Flint Flake",
+  "item.mors-est-optio.flint_scraper": "Flint Scraper",
 
   "item.mors-est-optio.steel_ingot": "Steel Ingot",
 

@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_gravel_clump": {
+    "has_flint_nodule": {
       "conditions": {
         "items": [
           {
-            "items": "mors-est-optio:gravel_clump"
+            "items": "mors-est-optio:flint_nodule"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_gravel_clump"
+      "has_flint_nodule"
     ]
   ],
   "rewards": {

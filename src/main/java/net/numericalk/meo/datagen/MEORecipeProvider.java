@@ -27,19 +27,42 @@ public class MEORecipeProvider extends FabricRecipeProvider {
             public void buildRecipes() {
                 HolderLookup.RegistryLookup<Item> itemLookup = registries.lookupOrThrow(Registries.ITEM);
 
+                shaped(RecipeCategory.MISC, MEOItems.FLINT_HATCHET, 1)
+                        .pattern("ft")
+                        .pattern(" s")
+                        .define('f', MEOItems.FLINT_FLAKE)
+                        .define('t', MEOItems.TWINE)
+                        .define('s', Items.STICK)
+                        .unlockedBy(getHasName(MEOItems.OAK_BARK), has(MEOItems.OAK_BARK))
+                        .save(output);
+                shaped(RecipeCategory.MISC, MEOItems.FLINT_PICK, 1)
+                        .pattern("ff")
+                        .pattern("ts")
+                        .define('f', MEOItems.FLINT_FLAKE)
+                        .define('t', MEOItems.TWINE)
+                        .define('s', Items.STICK)
+                        .unlockedBy(getHasName(MEOItems.OAK_BARK), has(MEOItems.OAK_BARK))
+                        .save(output);
+
                 shaped(RecipeCategory.MISC, MEOBlocks.CAMPFIRE_BASE, 1)
                         .pattern("bb")
                         .define('b', MEOItemTagProvider.LOG_BARKS)
                         .unlockedBy(getHasName(MEOItems.OAK_BARK), has(MEOItems.OAK_BARK))
                         .save(output);
-                shapeless(RecipeCategory.MISC, MEOItems.TWINE)
-                        .requires(MEOItems.DRIED_GRASS_SHEAF, 2)
-                        .unlockedBy(getHasName(MEOItems.DRIED_GRASS_SHEAF), has(MEOItems.DRIED_GRASS_SHEAF))
+
+                shapeless(RecipeCategory.MISC, Items.STICK, 2)
+                        .requires(MEOBlocks.FALLEN_BRANCH, 1)
+                        .unlockedBy(getHasName(MEOBlocks.FALLEN_BRANCH), has(MEOBlocks.FALLEN_BRANCH))
                         .save(output);
                 shapeless(RecipeCategory.MISC, Items.FLINT)
                         .requires(MEOItems.GRAVEL_CLUMP, 2)
                         .unlockedBy(getHasName(MEOItems.GRAVEL_CLUMP), has(MEOItems.GRAVEL_CLUMP))
                         .save(output);
+                shapeless(RecipeCategory.MISC, MEOBlocks.FLINT_NODULE)
+                        .requires(MEOItems.GRAVEL_CLUMP, 4)
+                        .unlockedBy(getHasName(MEOItems.GRAVEL_CLUMP), has(MEOItems.GRAVEL_CLUMP))
+                        .save(output);
+
 
                 shapeless(RecipeCategory.MISC, Items.CLAY_BALL, 2)
                         .requires(MEOItems.CLAY_CLUMP, 4)
@@ -50,8 +73,8 @@ public class MEORecipeProvider extends FabricRecipeProvider {
                         .unlockedBy(getHasName(MEOItems.DIRT_CLUMP), has(MEOItems.DIRT_CLUMP))
                         .save(output);
                 shapeless(RecipeCategory.MISC, Blocks.GRAVEL)
-                        .requires(MEOItems.GRAVEL_CLUMP, 4)
-                        .unlockedBy(getHasName(MEOItems.GRAVEL_CLUMP), has(MEOItems.GRAVEL_CLUMP))
+                        .requires(MEOBlocks.FLINT_NODULE.asItem(), 4)
+                        .unlockedBy(getHasName(MEOBlocks.FLINT_NODULE.asItem()), has(MEOBlocks.FLINT_NODULE.asItem()))
                         .save(output);
                 shapeless(RecipeCategory.MISC, Blocks.MUD)
                         .requires(MEOItems.MUD_CLUMP, 4)

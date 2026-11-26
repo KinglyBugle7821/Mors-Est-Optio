@@ -15,6 +15,8 @@ db57327436e0c6492e9fa8bb8426d2c1a13dd005 assets/mors-est-optio/blockstates/break
 aa8e4d8949e93708e3bd9ec0c88cedb330c3bb3b assets/mors-est-optio/blockstates/loose_dirt.json
 802c7d01cba535e85904e908441c6a0f8d260dc7 assets/mors-est-optio/blockstates/reed.json
 9e3047ebd863564679fc6014468e6957cc757995 assets/mors-est-optio/blockstates/tall_reed.json
+6da6057140e4ca7b3a2308c5e7146a19178a96c6 assets/mors-est-optio/blockstates/wild_carrot.json
+0bea55005130ff289fa9ad9273e18cb186f375b8 assets/mors-est-optio/blockstates/wild_potato.json
 2dcd0f8f83012aaeee222a2a3850077ad8b29120 assets/mors-est-optio/items/acacia_bark.json
 faf4474a6d5085e514187caaa89f1349ed6c5a74 assets/mors-est-optio/items/andesite_chunk.json
 0ec7ff3055e4feacf2c962a60944a520cf28f244 assets/mors-est-optio/items/bandage.json
@@ -50,6 +52,7 @@ ee3bcd65c1081e902d9dc5469faac87e50ecde09 assets/mors-est-optio/items/dirt_clump.
 43b588d85555e25de982e98e31a92202aa727868 assets/mors-est-optio/items/flint_flake.json
 5409d1fda0b1d7f899df5a429a7eaa73b73c19b2 assets/mors-est-optio/items/flint_hatchet.json
 6af9be0b41b6ec93024038f8606b930a15876dfd assets/mors-est-optio/items/flint_pick.json
+6bd6e57c09824e085d0aca697cded937dfca6aa1 assets/mors-est-optio/items/flint_scraper.json
 3c51dd92e42c56f7d469f6c0c18c2d4b0b2d0f36 assets/mors-est-optio/items/granite_chunk.json
 860733f315d59c4b68f8056e583098e002f64986 assets/mors-est-optio/items/gravel_clump.json
 a224e831156caed04d83b64ee45e48ed062a3b83 assets/mors-est-optio/items/jungle_bark.json
@@ -87,6 +90,8 @@ ae6a57a3f81e149cc321736d716e955b9c0be607 assets/mors-est-optio/items/steel_sword
 7e2a97d2e1096892c732b373c986c2ee6d07b3b8 assets/mors-est-optio/items/twine.json
 a7cf5651e96bb1a0a95128b383c88c2b24e94538 assets/mors-est-optio/items/warped_bark.json
 9d3b53ea754c9b98659d13d838cf22f36335c564 assets/mors-est-optio/items/water_pouch.json
+adfccc5b7561364d4925054528335278e23f64b3 assets/mors-est-optio/items/wild_carrot.json
+1c8986aef6c49402288a7330bc30206994704234 assets/mors-est-optio/items/wild_potato.json
 51c4e67f933aed602ee16b0d70d91c6eedbc4f94 assets/mors-est-optio/items/wood_chip.json
 0357fff0c1971c67f1e05c4b356411ffbc9acce0 assets/mors-est-optio/models/block/breaking_acacia_log_stage_1.json
 e646b505974012beefedcd88ac275fd6abc0b4c4 assets/mors-est-optio/models/block/breaking_acacia_log_stage_2.json
@@ -129,6 +134,14 @@ b893fec37dff776bdb42ac636c5d77a70fd3479d assets/mors-est-optio/models/block/brea
 618e2640e76fc8091291b9d2a15abc989cd8c184 assets/mors-est-optio/models/block/reed.json
 26546833d93ac4cc7efd54224658eb4841acb259 assets/mors-est-optio/models/block/tall_reed_bottom.json
 599b33f81bb60516e33a13b33d8874b0dbffb3e0 assets/mors-est-optio/models/block/tall_reed_top.json
+754ac081d5ad781cb95f14049a660ea0f7956f5a assets/mors-est-optio/models/block/wild_carrot_stage0.json
+dc573fc283f1308f1a4c0ede58b6e965bbff2385 assets/mors-est-optio/models/block/wild_carrot_stage1.json
+e5881a85b15bc248673fbb263bdd8f53dd3f50d2 assets/mors-est-optio/models/block/wild_carrot_stage2.json
+ea729fa88a683dbd84779fafc285cba8df10b737 assets/mors-est-optio/models/block/wild_carrot_stage3.json
+1b0dce558bdb03f42853e96dfb22cecc776adb82 assets/mors-est-optio/models/block/wild_potato_stage0.json
+73cc84491d8663dcc6ef675544c948a06c5c0b58 assets/mors-est-optio/models/block/wild_potato_stage1.json
+5bced4a2f7b056cbdbf49820da10c47745d75c2f assets/mors-est-optio/models/block/wild_potato_stage2.json
+4ac0f3096b18d2a69d9c9fd5597aaedc99b201dc assets/mors-est-optio/models/block/wild_potato_stage3.json
 3f2656101af383b9f44dc061aa707ffb9487a86e assets/mors-est-optio/models/item/acacia_bark.json
 84f8ba043c0b6b3eea53f9f12481b1e09cd247bf assets/mors-est-optio/models/item/andesite_chunk.json
 eae5b5a198c2ea9959c466720edf8ad12512d49e assets/mors-est-optio/models/item/bandage.json
@@ -151,6 +164,7 @@ ad85ab29f524ae9d2329b06112fa42db10eef79c assets/mors-est-optio/models/item/drips
 e276bfd74cae556170c02f15113653d6bbc77b33 assets/mors-est-optio/models/item/flint_flake.json
 a70166307f34fa1a05564ebbedce17d2cae57388 assets/mors-est-optio/models/item/flint_hatchet.json
 b195305367ddccd314404d85befa3e30635c3901 assets/mors-est-optio/models/item/flint_pick.json
+3f6cb4aab805ca5e9c3b0ebe37ea46f2de67803f assets/mors-est-optio/models/item/flint_scraper.json
 00c767ce88d1b81065e9fd14a1f7e8edc1fe1ec2 assets/mors-est-optio/models/item/granite_chunk.json
 42423dfb4c7e4fac906545b89b186fd4b2741427 assets/mors-est-optio/models/item/gravel_clump.json
 da0480374cb008b8c12fb00c240d1ed6f6c44789 assets/mors-est-optio/models/item/jungle_bark.json
@@ -188,4 +202,6 @@ eef1ec33186b6d746922395de5887d0242911097 assets/mors-est-optio/models/item/tuff_
 91002fb6a9cb291ee1284a071078e857a3a8dfb4 assets/mors-est-optio/models/item/twine.json
 7a655e8b794c49d28482bd5ea4dced43116075ba assets/mors-est-optio/models/item/warped_bark.json
 0a44ef98052deecc4b9ed1a57ac0eef79f51dc11 assets/mors-est-optio/models/item/water_pouch.json
+fb989a4d967b8002bddfeb816eb3e7f3426aea80 assets/mors-est-optio/models/item/wild_carrot.json
+c6bd664a41f1a58942ef4772e56b0cc915bd3339 assets/mors-est-optio/models/item/wild_potato.json
 1db8d49bbb9c90266425cc60e75d1507cb35dfb0 assets/mors-est-optio/models/item/wood_chip.json

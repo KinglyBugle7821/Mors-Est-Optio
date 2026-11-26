@@ -4,6 +4,8 @@
 34810877a8c65cf697fa901243d881617d52ec07 data/mors-est-optio/worldgen/configured_feature/loose_stone.json
 ebd6328fbad82787124a2fb2fd56e346db5c204d data/mors-est-optio/worldgen/configured_feature/reed_short.json
 cca85a9e7361bcc71936ae310a3d187f6abf2929 data/mors-est-optio/worldgen/configured_feature/reed_tall.json
+84876b5ada60f0aa79e1ca1450d5decc53882de0 data/mors-est-optio/worldgen/configured_feature/wild_carrot.json
+3679d444dea46e6fe51b9285c23124a6e5e2523e data/mors-est-optio/worldgen/configured_feature/wild_potato.json
 125e12530e30be5d5aa536f0e15174c2fe92ba34 data/mors-est-optio/worldgen/placed_feature/fallen_branch_forest_placed_key.json
 93e390882616558da34436980aaa63bd8d2a3611 data/mors-est-optio/worldgen/placed_feature/fallen_branch_plains_placed_key.json
 4a238666f12b2b64a42df90f1ab97d6b8967715e data/mors-est-optio/worldgen/placed_feature/flint_nodule_cave_placed_key.json
@@ -13,3 +15,5 @@ f9572fd88eef2368e49c0d3b20b2339fb8f66919 data/mors-est-optio/worldgen/placed_fea
 aa2218cf6a4a3f58ab085fcfed5902e0f84c68c2 data/mors-est-optio/worldgen/placed_feature/loose_stone_surface_placed.json
 44dbc029bcdd8e48fedbcd5295bd396feb60b3ed data/mors-est-optio/worldgen/placed_feature/reed_river.json
 1de989de37e0f5e9f7944d728108f78c52ea8fca data/mors-est-optio/worldgen/placed_feature/reed_swamp.json
+4d8a0ff7965a73bd117202708a65831a2cc31e78 data/mors-est-optio/worldgen/placed_feature/wild_carrot.json
+e4accef93ed11b339f43c3bb319efa3b0497423a data/mors-est-optio/worldgen/placed_feature/wild_potato.json

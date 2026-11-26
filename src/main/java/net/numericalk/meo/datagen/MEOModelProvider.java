@@ -8,12 +8,12 @@ import net.minecraft.client.data.models.model.ModelTemplate;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TexturedModel;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.numericalk.meo.blocks.MEOBlockItemIds;
 import net.numericalk.meo.blocks.MEOBlocks;
 import net.numericalk.meo.items.MEOItems;
 
 public class MEOModelProvider extends FabricModelProvider {
-
     public MEOModelProvider(FabricPackOutput output) {
         super(output);
     }
@@ -21,6 +21,9 @@ public class MEOModelProvider extends FabricModelProvider {
     @Override
     public void generateBlockStateModels(BlockModelGenerators blockModelGenerators) {
         blockModelGenerators.createTrivialCube(MEOBlocks.LOOSE_DIRT);
+
+        blockModelGenerators.createCropBlock(MEOBlocks.WILD_POTATO, BlockStateProperties.AGE_7, 0, 0, 1, 1, 2, 2, 2, 3);
+        blockModelGenerators.createCropBlock(MEOBlocks.WILD_CARROT, BlockStateProperties.AGE_7, 0, 0, 1, 1, 2, 2, 2, 3);
 
         blockModelGenerators.createDoublePlant(MEOBlocks.TALL_REED, BlockModelGenerators.PlantType.NOT_TINTED);
         blockModelGenerators.createCrossBlock(MEOBlocks.REED, BlockModelGenerators.PlantType.NOT_TINTED);
@@ -98,6 +101,7 @@ public class MEOModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(MEOItems.BANDAGE, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerators.generateFlatItem(MEOItems.FLINT_FLAKE, ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModelGenerators.generateFlatItem(MEOItems.FLINT_SCRAPER, ModelTemplates.FLAT_HANDHELD_ITEM);
 
         itemModelGenerators.generateFlatItem(MEOItems.PEBBLE, ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModelGenerators.generateFlatItem(MEOItems.ROCK, ModelTemplates.FLAT_HANDHELD_ITEM);

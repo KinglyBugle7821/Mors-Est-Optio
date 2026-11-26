@@ -63,6 +63,7 @@ public class MEOItemIds {
     public static final ResourceKey<Item> STEEL_INGOT = create("steel_ingot");
 
     public static final ResourceKey<Item> FLINT_FLAKE = create("flint_flake");
+    public static final ResourceKey<Item> FLINT_SCRAPER = create("flint_scraper");
 
     public static final ResourceKey<Item> FLINT_HATCHET = create("flint_hatchet");
     public static final ResourceKey<Item> FLINT_PICK = create("flint_pick");

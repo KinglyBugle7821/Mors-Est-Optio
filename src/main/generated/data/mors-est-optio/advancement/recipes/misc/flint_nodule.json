@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_dried_grass_sheaf": {
+    "has_gravel_clump": {
       "conditions": {
         "items": [
           {
-            "items": "mors-est-optio:dried_grass_sheaf"
+            "items": "mors-est-optio:gravel_clump"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "mors-est-optio:twine"
+        "recipe": "mors-est-optio:flint_nodule"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_dried_grass_sheaf"
+      "has_gravel_clump"
     ]
   ],
   "rewards": {
     "recipes": [
-      "mors-est-optio:twine"
+      "mors-est-optio:flint_nodule"
     ]
   }
 }

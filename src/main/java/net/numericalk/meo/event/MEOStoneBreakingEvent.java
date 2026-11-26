@@ -25,36 +25,25 @@ public class MEOStoneBreakingEvent {
     private static final int WOOD_DEGRADATION_AMOUNT = 1;
     private static final int COPPER_DEGRADATION_AMOUNT = 2;
     private static final int IRON_DEGRADATION_AMOUNT = 3;
+
+    private record StoneDegradation(Block stone, Block breakingStone, Block cobblestone) {}
+
+    private static final StoneDegradation[] STONE_DEGRADATIONS = {
+            new StoneDegradation(Blocks.STONE, MEOBlocks.BREAKING_STONE, Blocks.COBBLESTONE),
+            new StoneDegradation(Blocks.DEEPSLATE, MEOBlocks.BREAKING_DEEPSLATE, Blocks.COBBLED_DEEPSLATE)
+    };
+
     public MEOStoneBreakingEvent(){
         PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, be) -> {
             ItemStack tool = player.getMainHandItem();
 
-            ItemEnchantments enchantments = tool.getOrDefault(
-                    DataComponents.ENCHANTMENTS,
-                    ItemEnchantments.EMPTY
-            );
+            if (player.isCreative() || hasSilkTouch(tool, level)) return true;
 
-            boolean hasSilkTouch = enchantments.getLevel(
-                    level.registryAccess()
-                            .lookupOrThrow(Registries.ENCHANTMENT)
-                            .getOrThrow(Enchantments.SILK_TOUCH)
-            ) > 0;
-            if (player.isCreative() || hasSilkTouch) return true;
-
-            Block[][] stoneDegradationMap = {
-                {Blocks.STONE, MEOBlocks.BREAKING_STONE, Blocks.COBBLESTONE},
-                {Blocks.DEEPSLATE, MEOBlocks.BREAKING_DEEPSLATE, Blocks.COBBLED_DEEPSLATE}
-            };
-            for (Block[] stoneArray : stoneDegradationMap){
-                Block stone = stoneArray[0];
-                Block breakingStone = stoneArray[1];
-                Block cobblestone = stoneArray[2];
-
-                if (!state.is(stone) &&
-                        !state.is(breakingStone) &&
-                        !state.is(cobblestone)){
-                    continue;
-                }
+            for (StoneDegradation entry : STONE_DEGRADATIONS) {
+                if (!isStoneVariant(state, entry)) continue;
+                Block stone = entry.stone();
+                Block breakingStone = entry.breakingStone();
+                Block cobblestone = entry.cobblestone();
                 if (tool.is(MEOItemTagProvider.WOOD_LEVEL_PICKAXE))
                     return degradeStone(WOOD_DEGRADATION_AMOUNT, state, stone, cobblestone, breakingStone, level, pos, player);
                 else if (tool.is(MEOItemTagProvider.COPPER_LEVEL_PICKAXE))
@@ -70,17 +59,7 @@ public class MEOStoneBreakingEvent {
         PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, be) -> {
             ItemStack tool = player.getMainHandItem();
 
-            ItemEnchantments enchantments = tool.getOrDefault(
-                    DataComponents.ENCHANTMENTS,
-                    ItemEnchantments.EMPTY
-            );
-
-            boolean hasSilkTouch = enchantments.getLevel(
-                    level.registryAccess()
-                            .lookupOrThrow(Registries.ENCHANTMENT)
-                            .getOrThrow(Enchantments.SILK_TOUCH)
-            ) > 0;
-            if (!hasSilkTouch){
+            if (!hasSilkTouch(tool, level)) {
                 if (state.is(MEOBlockTagProvider.STONE_ORES)) {
                     level.setBlock(pos, Blocks.STONE.defaultBlockState(), Block.UPDATE_ALL);
                 }
@@ -92,6 +71,17 @@ public class MEOStoneBreakingEvent {
                 }
             }
         });
+    }
+
+    private static boolean hasSilkTouch(ItemStack tool, Level level) {
+        ItemEnchantments enchantments = tool.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
+        return enchantments.getLevel(level.registryAccess()
+                .lookupOrThrow(Registries.ENCHANTMENT)
+                .getOrThrow(Enchantments.SILK_TOUCH)) > 0;
+    }
+
+    private static boolean isStoneVariant(BlockState state, StoneDegradation entry) {
+        return state.is(entry.stone()) || state.is(entry.breakingStone()) || state.is(entry.cobblestone());
     }
     public boolean degradeStone(int degradationAmount, BlockState state, Block stone, Block cobblestone, Block breakingStone, Level level, BlockPos pos, Player player){
         int degradation = state.is(stone) ? degradationAmount :

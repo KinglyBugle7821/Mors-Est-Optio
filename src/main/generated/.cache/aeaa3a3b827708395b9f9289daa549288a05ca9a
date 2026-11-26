@@ -4,6 +4,7 @@
 0dfe1ab44f046cd4f5184886ba9ceac2415d698c data/minecraft/tags/block/mineable/pickaxe.json
 92b2074169483a5ee1abc697c8a0eaaaca1febba data/mors-est-optio/tags/block/deepslate_ores.json
 4ccf1b56e429ef250f384c1847e1614519f435a3 data/mors-est-optio/tags/block/dirty_blocks.json
+6456e86914cf428212b4592a36d76d72fb62a325 data/mors-est-optio/tags/block/fertile_soils.json
 871ddb41b40d0edc8709a44b7f9bec46afb153cb data/mors-est-optio/tags/block/nether_ores.json
 ee33283d2b84c991a6de8553093f21e180d86186 data/mors-est-optio/tags/block/stone_blocks.json
 7ed726c863753db711f42813dee6cbebf19bd819 data/mors-est-optio/tags/block/stone_ores.json

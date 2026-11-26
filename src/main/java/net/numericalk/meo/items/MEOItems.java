@@ -6,13 +6,17 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.numericalk.meo.MorsEstOptio;
 import net.numericalk.meo.blocks.MEOBlocks;
 import net.numericalk.meo.components.MEOComponents;
 import net.numericalk.meo.items.custom.BandageItem;
+import net.numericalk.meo.items.custom.DriedGrassSheafItem;
+import net.numericalk.meo.items.custom.FlintFlakeItem;
 import net.numericalk.meo.items.custom.WaterPouchItem;
 import net.numericalk.meo.misc.WaterQuality;
 
@@ -21,6 +25,19 @@ import java.util.function.Function;
 public class MEOItems {
     public static final Item FLINT_FLAKE = register(
             MEOItemIds.FLINT_FLAKE,
+            FlintFlakeItem::new,
+            new Item.Properties().axe(MEOToolMaterials.FLINT_TOOL_MATERIAL, 0.0F, -3F)
+                    .component(
+                            DataComponents.CONSUMABLE,
+                            Consumable.builder()
+                                    .consumeSeconds(4.0f)
+                                    .animation(ItemUseAnimation.BRUSH)
+                                    .hasConsumeParticles(false)
+                                    .sound(SoundEvents.ITEM_BREAK)
+                                    .build())
+    );
+    public static final Item FLINT_SCRAPER = register(
+            MEOItemIds.FLINT_SCRAPER,
             Item::new,
             new Item.Properties().axe(MEOToolMaterials.FLINT_TOOL_MATERIAL, 0.0F, -3F)
     );
@@ -34,10 +51,7 @@ public class MEOItems {
                     .component(MEOComponents.WATER_AMOUNT, 0f)
                     .component(
                             DataComponents.CONSUMABLE,
-                            Consumable.builder()
-                                    .consumeSeconds(2.0f)
-                                    .animation(ItemUseAnimation.DRINK)
-                                    .build()
+                            Consumables.DEFAULT_DRINK
                     ).component(MEOComponents.WATER_QUALITY, WaterQuality.UNKNOWN)
     );
 
@@ -51,6 +65,8 @@ public class MEOItems {
                             Consumable.builder()
                                     .consumeSeconds(2.0f)
                                     .animation(ItemUseAnimation.BRUSH)
+                                    .hasConsumeParticles(false)
+                                    .sound(SoundEvents.HORSE_SADDLE)
                                     .build()
                     )
     );
@@ -76,7 +92,15 @@ public class MEOItems {
     public static final Item BASALT_CHUNK = register(MEOItemIds.BASALT_CHUNK, Item::new, new Item.Properties());
     public static final Item END_STONE_CHUNK = register(MEOItemIds.END_STONE_CHUNK, Item::new, new Item.Properties());
 
-    public static final Item DRIED_GRASS_SHEAF = register(MEOItemIds.DRIED_GRASS_SHEAF, Item::new, new Item.Properties());
+    public static final Item DRIED_GRASS_SHEAF = register(MEOItemIds.DRIED_GRASS_SHEAF, DriedGrassSheafItem::new,
+            new Item.Properties().component(
+                    DataComponents.CONSUMABLE,
+                    Consumable.builder()
+                            .sound(SoundEvents.SADDLE_UNEQUIP)
+                            .hasConsumeParticles(false)
+                            .consumeSeconds(5.0f)
+                            .animation(ItemUseAnimation.BRUSH)
+                            .build()));
 
     public static final Item PEBBLE = register(MEOItemIds.PEBBLE, Item::new, new Item.Properties());
     public static final Item ROCK = register(MEOItemIds.ROCK, Item::new, new Item.Properties());
@@ -149,6 +173,10 @@ public class MEOItems {
             .icon(() -> new ItemStack(MEOItems.FLINT_FLAKE))
             .title(Component.translatable("creativeTab.meoCreativeTab"))
             .displayItems((params, output) -> {
+
+                output.accept(MEOBlocks.WILD_POTATO);
+                output.accept(MEOBlocks.WILD_CARROT);
+
                 output.accept(MEOBlocks.REED);
                 output.accept(MEOBlocks.TALL_REED);
 
@@ -213,6 +241,7 @@ public class MEOItems {
                 output.accept(MEOItems.FLINT_PICK);
 
                 output.accept(MEOItems.FLINT_FLAKE);
+                output.accept(MEOItems.FLINT_SCRAPER);
 
                 output.accept(MEOBlocks.DRYING_TRAY);
 

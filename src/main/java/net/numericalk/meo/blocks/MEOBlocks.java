@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.references.BlockItemId;
+import net.minecraft.references.BlockItemIds;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -18,6 +19,17 @@ import net.numericalk.meo.blocks.custom.*;
 import java.util.function.Function;
 
 public class MEOBlocks {
+    public static final Block WILD_CARROT = registerBlockItem(
+            MEOBlockItemIds.WILD_CARROT,
+            WildCarrotBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.DESTROY)
+    );
+    public static final Block WILD_POTATO = registerBlockItem(
+            MEOBlockItemIds.WILD_POTATO,
+            WildPotatoBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.DESTROY)
+    );
+
     public static final Block REED = registerBlockItem(
             MEOBlockItemIds.REED,
             ReedBlock::new,

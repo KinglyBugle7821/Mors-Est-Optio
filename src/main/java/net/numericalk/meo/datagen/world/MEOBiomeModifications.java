@@ -20,6 +20,16 @@ public class MEOBiomeModifications {
 
         BiomeModifications.addFeature(
                 BiomeSelectors.foundInOverworld(),
+                GenerationStep.Decoration.VEGETAL_DECORATION,
+                MEOPlacedFeatures.WILD_CARROT
+        );
+        BiomeModifications.addFeature(
+                BiomeSelectors.foundInOverworld(),
+                GenerationStep.Decoration.VEGETAL_DECORATION,
+                MEOPlacedFeatures.WILD_POTATO
+        );
+        BiomeModifications.addFeature(
+                BiomeSelectors.foundInOverworld(),
                 GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
                 MEOPlacedFeatures.LOOSE_STONE_SURFACE_PLACED_KEY
         );

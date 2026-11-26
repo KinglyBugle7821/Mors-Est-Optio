@@ -18,20 +18,27 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoublePlantBlock;
+import net.minecraft.world.level.block.PotatoBlock;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.AlternativesEntry;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.ApplyExplosionDecay;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.level.storage.loot.predicates.MatchTool;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 import net.numericalk.meo.blocks.MEOBlocks;
 import net.numericalk.meo.blocks.custom.GrassSheafBlock;
+import net.numericalk.meo.blocks.custom.WildCarrotBlock;
+import net.numericalk.meo.blocks.custom.WildPotatoBlock;
 import net.numericalk.meo.items.MEOItems;
 
 import java.util.List;
@@ -45,6 +52,9 @@ public class MEOBlockLootTableProvider extends FabricBlockLootSubProvider {
 
     @Override
     public void generate() {
+        add(MEOBlocks.WILD_POTATO, createWildCropBlockDrop(MEOBlocks.WILD_POTATO, WildPotatoBlock.AGE, Items.POTATO));
+        add(MEOBlocks.WILD_CARROT, createWildCropBlockDrop(MEOBlocks.WILD_CARROT, WildCarrotBlock.AGE, Items.CARROT));
+
         dropSelf(MEOBlocks.LOOSE_STONE);
         dropSelf(MEOBlocks.FLINT_NODULE);
         dropSelf(MEOBlocks.FALLEN_BRANCH);
@@ -179,6 +189,27 @@ public class MEOBlockLootTableProvider extends FabricBlockLootSubProvider {
                         )
         );
     }
+
+    private LootTable.Builder createWildCropBlockDrop(Block cropBlock, IntegerProperty ageProperty, Item drop) {
+        LootItemCondition.Builder isWildCropMaxAge = LootItemBlockStatePropertyCondition.hasBlockStateProperties(cropBlock)
+                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(ageProperty, 7));
+        HolderLookup.RegistryLookup<Enchantment> enchantments = registries.lookupOrThrow(Registries.ENCHANTMENT);
+
+        return applyExplosionDecay(
+                cropBlock,
+                LootTable.lootTable()
+                        .withPool(LootPool.lootPool().add(LootItem.lootTableItem(drop)))
+                        .withPool(
+                                LootPool.lootPool()
+                                        .when(isWildCropMaxAge)
+                                        .add(
+                                                LootItem.lootTableItem(drop)
+                                                        .apply(ApplyBonusCount.addBonusBinomialDistributionCount(enchantments.getOrThrow(Enchantments.FORTUNE), 0.5714286F, 3))
+                                        )
+                        )
+        );
+    }
+
     private LootTable.Builder createFibrousBlockDrop(Block fibrousBlock, Item drop){
         HolderGetter<Enchantment> enchantmentLookup =
                 registries.lookupOrThrow(Registries.ENCHANTMENT);

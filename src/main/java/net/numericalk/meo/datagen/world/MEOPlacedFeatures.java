@@ -23,6 +23,11 @@ public class MEOPlacedFeatures {
     public static final ResourceKey<PlacedFeature> REED_SWAMP = ResourceKey.create(Registries.PLACED_FEATURE,
             MorsEstOptio.id("reed_swamp"));
 
+    public static final ResourceKey<PlacedFeature> WILD_POTATO = ResourceKey.create(Registries.PLACED_FEATURE,
+            MorsEstOptio.id("wild_potato"));
+    public static final ResourceKey<PlacedFeature> WILD_CARROT = ResourceKey.create(Registries.PLACED_FEATURE,
+            MorsEstOptio.id("wild_carrot"));
+
     public static final ResourceKey<PlacedFeature> LOOSE_STONE_SURFACE_PLACED_KEY = ResourceKey.create(Registries.PLACED_FEATURE,
             MorsEstOptio.id("loose_stone_surface_placed"));
     public static final ResourceKey<PlacedFeature> LOOSE_STONE_CAVE_PLACED_KEY = ResourceKey.create(Registries.PLACED_FEATURE,
@@ -51,6 +56,31 @@ public class MEOPlacedFeatures {
 
         PlacementUtils.register(context, REED_RIVER, reedShort, reedPlacement(48));
         PlacementUtils.register(context, REED_SWAMP, reedTall, reedPlacement(64));
+
+        PlacementUtils.register(
+                context,
+                WILD_POTATO,
+                configuredFeatures.getOrThrow(MEOConfiguredFeatures.WILD_POTATO),
+                RarityFilter.onAverageOnceEvery(5),
+                InSquarePlacement.spread(),
+                PlacementUtils.HEIGHTMAP,
+                CountPlacement.of(12),
+                RandomOffsetPlacement.ofTriangle(3, 1),
+                BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE),
+                BiomeFilter.biome()
+        );
+        PlacementUtils.register(
+                context,
+                WILD_CARROT,
+                configuredFeatures.getOrThrow(MEOConfiguredFeatures.WILD_CARROT),
+                RarityFilter.onAverageOnceEvery(5),
+                InSquarePlacement.spread(),
+                PlacementUtils.HEIGHTMAP,
+                CountPlacement.of(12),
+                RandomOffsetPlacement.ofTriangle(3, 1),
+                BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE),
+                BiomeFilter.biome()
+        );
 
         PlacementUtils.register(
                 context,
