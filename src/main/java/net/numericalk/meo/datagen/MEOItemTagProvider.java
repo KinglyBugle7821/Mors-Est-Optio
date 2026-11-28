@@ -27,7 +27,7 @@ public class MEOItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
     public static final TagKey<Item> STEEL_MATERIAL = TagKey.create(Registries.ITEM, MorsEstOptio.id("repairs_steel_tool"));
 
     public static final TagKey<Item> WOOD_LEVEL_AXE = TagKey.create(Registries.ITEM, MorsEstOptio.id("wood_level_axe"));
-    public static final TagKey<Item> COPPER_LEVEL_AXE = TagKey.create(Registries.ITEM, MorsEstOptio.id("stone_level_axe"));
+    public static final TagKey<Item> COPPER_LEVEL_AXE = TagKey.create(Registries.ITEM, MorsEstOptio.id("copper_level_axe"));
     public static final TagKey<Item> IRON_LEVEL_AXE = TagKey.create(Registries.ITEM, MorsEstOptio.id("iron_level_axe"));
     public static final TagKey<Item> DIAMOND_LEVEL_AXE = TagKey.create(Registries.ITEM, MorsEstOptio.id("diamond_level_axe"));
 

@@ -101,7 +101,6 @@ public class MEOModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(MEOItems.BANDAGE, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerators.generateFlatItem(MEOItems.FLINT_FLAKE, ModelTemplates.FLAT_HANDHELD_ITEM);
-        itemModelGenerators.generateFlatItem(MEOItems.FLINT_SCRAPER, ModelTemplates.FLAT_HANDHELD_ITEM);
 
         itemModelGenerators.generateFlatItem(MEOItems.PEBBLE, ModelTemplates.FLAT_HANDHELD_ITEM);
         itemModelGenerators.generateFlatItem(MEOItems.ROCK, ModelTemplates.FLAT_HANDHELD_ITEM);

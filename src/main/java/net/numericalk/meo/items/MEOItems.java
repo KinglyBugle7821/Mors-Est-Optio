@@ -16,7 +16,6 @@ import net.numericalk.meo.blocks.MEOBlocks;
 import net.numericalk.meo.components.MEOComponents;
 import net.numericalk.meo.items.custom.BandageItem;
 import net.numericalk.meo.items.custom.DriedGrassSheafItem;
-import net.numericalk.meo.items.custom.FlintFlakeItem;
 import net.numericalk.meo.items.custom.WaterPouchItem;
 import net.numericalk.meo.misc.WaterQuality;
 
@@ -25,7 +24,7 @@ import java.util.function.Function;
 public class MEOItems {
     public static final Item FLINT_FLAKE = register(
             MEOItemIds.FLINT_FLAKE,
-            FlintFlakeItem::new,
+            Item::new,
             new Item.Properties().axe(MEOToolMaterials.FLINT_TOOL_MATERIAL, 0.0F, -3F)
                     .component(
                             DataComponents.CONSUMABLE,
@@ -35,11 +34,6 @@ public class MEOItems {
                                     .hasConsumeParticles(false)
                                     .sound(SoundEvents.ITEM_BREAK)
                                     .build())
-    );
-    public static final Item FLINT_SCRAPER = register(
-            MEOItemIds.FLINT_SCRAPER,
-            Item::new,
-            new Item.Properties().axe(MEOToolMaterials.FLINT_TOOL_MATERIAL, 0.0F, -3F)
     );
 
     public static final Item WATER_POUCH = register(
@@ -241,7 +235,6 @@ public class MEOItems {
                 output.accept(MEOItems.FLINT_PICK);
 
                 output.accept(MEOItems.FLINT_FLAKE);
-                output.accept(MEOItems.FLINT_SCRAPER);
 
                 output.accept(MEOBlocks.DRYING_TRAY);
 

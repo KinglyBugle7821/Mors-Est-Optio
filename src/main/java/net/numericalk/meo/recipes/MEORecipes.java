@@ -7,6 +7,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.numericalk.meo.MorsEstOptio;
 import net.numericalk.meo.recipes.meo.DryingRecipe;
 import net.numericalk.meo.recipes.meo.GrillingRecipe;
+import net.numericalk.meo.recipes.meo.KnappingRecipe;
 
 public class MEORecipes {
     public static final RecipeSerializer<GrillingRecipe> GRILLING_RECIPE_SERIALIZER = Registry.register(
@@ -29,6 +30,18 @@ public class MEORecipes {
             BuiltInRegistries.RECIPE_TYPE,
             MorsEstOptio.id("drying"),
             new RecipeType<DryingRecipe>() { }
+    );
+
+    public static final RecipeSerializer<KnappingRecipe> KNAPPING_RECIPE_SERIALIZER = Registry.register(
+            BuiltInRegistries.RECIPE_SERIALIZER,
+            MorsEstOptio.id("knapping"),
+            new RecipeSerializer<>(KnappingRecipe.CODEC, KnappingRecipe.STREAM_CODEC)
+    );
+
+    public static final RecipeType<KnappingRecipe> KNAPPING_RECIPE_TYPE = Registry.register(
+            BuiltInRegistries.RECIPE_TYPE,
+            MorsEstOptio.id("knapping"),
+            new RecipeType<KnappingRecipe>() { }
     );
 
     public static void initialize(){}

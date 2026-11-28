@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "f": "mors-est-optio:flint_flake",
+    "s": "minecraft:stick",
+    "t": "mors-est-optio:twine"
+  },
+  "pattern": [
+    "ft",
+    " s"
+  ],
+  "result": {
+    "id": "mors-est-optio:flint_hatchet"
+  }
+}

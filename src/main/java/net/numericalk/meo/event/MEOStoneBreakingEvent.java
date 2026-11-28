@@ -138,7 +138,6 @@ public class MEOStoneBreakingEvent {
                 else if (state.is(breakingStone) && state.getValue(BreakingStoneBlock.BREAKING_STAGE) == 2) spawnItem(MEOItems.ROCK, 1, level, pos);
             }
         }
-        MEOSpecializedBreakingEvent.flintFlakeFormation(level, player, state, pos);
         return false;
     }
     public void spawnItem(Item item, int amount, Level level, BlockPos pos){

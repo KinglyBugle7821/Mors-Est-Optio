@@ -1,0 +1,14 @@
+{
+  "values": [
+    "minecraft:stone",
+    "mors-est-optio:breaking_stone",
+    "minecraft:cobblestone",
+    "minecraft:granite",
+    "minecraft:andesite",
+    "minecraft:diorite",
+    "minecraft:dripstone_block",
+    "minecraft:pointed_dripstone",
+    "#mors-est-optio:stone_ores",
+    "#mors-est-optio:toxic_blocks"
+  ]
+}

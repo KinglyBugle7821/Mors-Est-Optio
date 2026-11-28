@@ -1,4 +1,4 @@
-package net.numericalk.meo.screen;
+package net.numericalk.meo.client.screen;
 
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.minecraft.client.Minecraft;
@@ -8,13 +8,14 @@ import net.minecraft.world.entity.player.Player;
 import net.numericalk.meo.MorsEstOptio;
 import net.numericalk.meo.attachments.MEOAttachments;
 
-public class MEOStaminaGUI {
-    public static boolean visible = true;
+public class MEOFatigueGUI {
+    public static boolean visible = false;
 
-    private static final Identifier ENERGY_BAR = Identifier.fromNamespaceAndPath(MorsEstOptio.MOD_ID, "textures/gui/sprites/hud/energy_bar.png");
-    private static final Identifier ENERGY_BAR_EMPTY = Identifier.fromNamespaceAndPath(MorsEstOptio.MOD_ID, "textures/gui/sprites/hud/energy_bar_empty.png");
+    private static final Identifier FATIGUE_BAR = Identifier.fromNamespaceAndPath(MorsEstOptio.MOD_ID, "textures/gui/sprites/hud/fatigue_bar.png");
+    private static final Identifier FATIGUE_BAR_EMPTY = Identifier.fromNamespaceAndPath(MorsEstOptio.MOD_ID, "textures/gui/sprites/hud/fatigue_bar_empty.png");
 
     public static HudElement hudLayer() {
+
         return (graphics, deltaTracker) -> {
             Minecraft client = Minecraft.getInstance();
 
@@ -22,27 +23,27 @@ public class MEOStaminaGUI {
             assert player != null;
             if (!visible) return;
 
-            float stamina = player.getAttachedOrElse(MEOAttachments.STAMINA, 1F);
+            float fatigue = player.getAttachedOrElse(MEOAttachments.FATIGUE, 0f);
 
             int width = client.getWindow().getGuiScaledWidth();
             int height = client.getWindow().getGuiScaledHeight();
 
-            int energyBarWidth = 20;
-            int energyBarHeight = 22;
+            int fatigueBarWidth = 22;
+            int fatigueBarHeight = 22;
 
-            int energyBarX = width / 2 - 120 - energyBarWidth;
-            int energyBarY = height - energyBarHeight;
+            int fatigueBarX = width / 2 - 120 - fatigueBarWidth;
+            int fatigueBarY = height - fatigueBarHeight;
 
-            int barWidth = 20;
+            int barWidth = 22;
             int barHeight = 22;
 
-            int filledHeight = Math.round(stamina * barHeight);
+            int filledHeight = Math.round(fatigue * barHeight);
             int emptyHeight = barHeight - filledHeight;
 
             graphics.blit(
                     RenderPipelines.GUI_TEXTURED,
-                    ENERGY_BAR_EMPTY,
-                    energyBarX, energyBarY,
+                    FATIGUE_BAR_EMPTY,
+                    fatigueBarX, fatigueBarY,
                     0, 0,
                     barWidth, barHeight,
                     barWidth, barHeight
@@ -51,8 +52,8 @@ public class MEOStaminaGUI {
             if (filledHeight > 0) {
                 graphics.blit(
                         RenderPipelines.GUI_TEXTURED,
-                        ENERGY_BAR,
-                        energyBarX, energyBarY + emptyHeight,
+                        FATIGUE_BAR,
+                        fatigueBarX, fatigueBarY + emptyHeight,
                         0, emptyHeight,
                         barWidth, filledHeight,
                         barWidth, barHeight

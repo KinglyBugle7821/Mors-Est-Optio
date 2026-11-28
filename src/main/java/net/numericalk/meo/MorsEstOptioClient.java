@@ -6,15 +6,14 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
-import net.minecraft.world.item.ItemStack;
 import net.numericalk.meo.blocks.MEOBlockEntities;
 import net.numericalk.meo.blocks.be.renderers.CampfireBlockEntityRenderer;
 import net.numericalk.meo.blocks.be.renderers.DryingTrayBlockEntityRenderer;
-import net.numericalk.meo.network.MEONetworking;
+import net.numericalk.meo.client.KeyHandler;
+import net.numericalk.meo.client.animation.PlayerAnimationRegistry;
 import net.numericalk.meo.network.payload.SeasonDataPayload;
-import net.numericalk.meo.screen.*;
+import net.numericalk.meo.client.screen.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -43,10 +42,12 @@ public class MorsEstOptioClient implements ClientModInitializer {
 
 		HudElementRegistry.addFirst(MorsEstOptio.id("open_attributes"), MEOAttributesGUI.hudLayer());
 
+		HudElementRegistry.addLast(MorsEstOptio.id("knapping"), MEOKnappingGUI.hudLayer());
+
 		BlockEntityRenderers.register(MEOBlockEntities.CAMPFIRE_BLOCK_ENTITY, CampfireBlockEntityRenderer::new);
 		BlockEntityRenderers.register(MEOBlockEntities.DRYING_TRAY_BLOCK_ENTITY, DryingTrayBlockEntityRenderer::new);
 
-		MEONetworking.initialize();
+		PlayerAnimationRegistry.register();
 
 		ClientPlayNetworking.registerGlobalReceiver(WindDataPayload.TYPE,
 				(payload, context) -> {
@@ -70,47 +71,6 @@ public class MorsEstOptioClient implements ClientModInitializer {
 				(handler, client) -> ClientEnvironmentData.reset()
 		);
 
-		KeyMapping.Category MEO_CATEGORY = KeyMapping.Category.register(
-				MorsEstOptio.id("meo_category")
-		);
-		KeyMapping openInjuryKey = KeyMappingHelper.registerKeyMapping(
-				new KeyMapping(
-						"key.mors-est-optio.open_injury",
-						InputConstants.Type.KEYSYM,
-						InputConstants.KEY_I,
-						MEO_CATEGORY
-				));
-		KeyMapping switchHUDKey = KeyMappingHelper.registerKeyMapping(
-				new KeyMapping(
-						"key.mors-est-optio.switch_hud",
-						InputConstants.Type.KEYSYM,
-						InputConstants.KEY_J,
-						MEO_CATEGORY
-				));
-		KeyMapping openMEOAttributesKey = KeyMappingHelper.registerKeyMapping(
-				new KeyMapping(
-						"key.mors-est-optio.open_meo_attributes_key",
-						InputConstants.Type.KEYSYM,
-						InputConstants.KEY_K,
-						MEO_CATEGORY
-				));
-		ClientTickEvents.END_CLIENT_TICK.register(client -> {
-			while (openInjuryKey.consumeClick()) {
-				if (client.player == null) return;
-
-				MEOInjuryGUI.visible = !MEOInjuryGUI.visible;
-			}
-			while (switchHUDKey.consumeClick()){
-				if (client.player == null) return;
-
-				MEOFatigueGUI.visible = !MEOFatigueGUI.visible;
-				MEOStaminaGUI.visible = !MEOStaminaGUI.visible;
-			}
-			while (openMEOAttributesKey.consumeClick()) {
-				if (client.player == null) return;
-
-				MEOAttributesGUI.visible = !MEOAttributesGUI.visible;
-			}
-		});
+		KeyHandler.register();
 	}
 }

@@ -3,6 +3,7 @@
   "package": "net.numericalk.meo.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "KnappingMouseMixin"
   ],
   "injectors": {
     "defaultRequire": 1

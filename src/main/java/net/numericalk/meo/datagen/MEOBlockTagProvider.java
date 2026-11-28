@@ -8,7 +8,6 @@ import net.minecraft.references.BlockItemIds;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.numericalk.meo.MorsEstOptio;
 import net.numericalk.meo.blocks.MEOBlockItemIds;
 
@@ -17,13 +16,16 @@ import java.util.concurrent.CompletableFuture;
 public class MEOBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
     public static final TagKey<Block> FERTILE_SOILS = TagKey.create(Registries.BLOCK, MorsEstOptio.id("fertile_soils"));
 
-    public static final TagKey<Block> WOOD_BLOCKS = TagKey.create(Registries.BLOCK, MorsEstOptio.id("wood_blocks"));
+    public static final TagKey<Block> PROCESSED_WOOD_BLOCKS = TagKey.create(Registries.BLOCK, MorsEstOptio.id("wood_blocks"));
     public static final TagKey<Block> STONE_ORES = TagKey.create(Registries.BLOCK, MorsEstOptio.id("stone_ores"));
     public static final TagKey<Block> DEEPSLATE_ORES = TagKey.create(Registries.BLOCK, MorsEstOptio.id("deepslate_ores"));
     public static final TagKey<Block> NETHER_ORES = TagKey.create(Registries.BLOCK, MorsEstOptio.id("nether_ores"));
 
     public static final TagKey<Block> DIRTY_BLOCKS = TagKey.create(Registries.BLOCK, MorsEstOptio.id("dirty_blocks"));
+    public static final TagKey<Block> FRAGILE_STONE_BLOCKS = TagKey.create(Registries.BLOCK, MorsEstOptio.id("fragile_stone_blocks"));
     public static final TagKey<Block> STONE_BLOCKS = TagKey.create(Registries.BLOCK, MorsEstOptio.id("stone_blocks"));
+    public static final TagKey<Block> STURDY_STONE_BLOCKS = TagKey.create(Registries.BLOCK, MorsEstOptio.id("sturdy_stone_blocks"));
+    public static final TagKey<Block> TOUGH_STONE_BLOCKS = TagKey.create(Registries.BLOCK, MorsEstOptio.id("tough_stone_blocks"));
     public static final TagKey<Block> TOXIC_BLOCKS = TagKey.create(Registries.BLOCK, MorsEstOptio.id("toxic_blocks"));
 
 
@@ -33,33 +35,23 @@ public class MEOBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        builder(FERTILE_SOILS)
-                .add(BlockItemIds.GRASS_BLOCK)
-                .add(BlockItemIds.FARMLAND);
         builder(TOXIC_BLOCKS)
                 .add(BlockItemIds.SULFUR)
                 .add(BlockItemIds.CINNABAR)
                 .add(BlockItemIds.NETHERRACK)
                 .add(BlockItemIds.BLACKSTONE)
                 .add(BlockItemIds.BASALT);
+
         builder(STONE_BLOCKS)
+                .addTag(FRAGILE_STONE_BLOCKS)
                 .add(BlockItemIds.STONE)
                 .add(MEOBlockItemIds.BREAKING_STONE)
                 .add(BlockItemIds.COBBLESTONE)
-                .add(BlockItemIds.DEEPSLATE)
-                .add(MEOBlockItemIds.BREAKING_DEEPSLATE)
-                .add(BlockItemIds.COBBLED_DEEPSLATE)
                 .add(BlockItemIds.GRANITE)
                 .add(BlockItemIds.ANDESITE)
                 .add(BlockItemIds.DIORITE)
                 .add(BlockItemIds.DRIPSTONE_BLOCK)
                 .add(BlockItemIds.POINTED_DRIPSTONE)
-                .add(BlockItemIds.OBSIDIAN)
-                .add(BlockItemIds.CRYING_OBSIDIAN)
-                .add(BlockItemIds.TUFF)
-                .add(BlockItemIds.CALCITE)
-                .add(BlockItemIds.SANDSTONE)
-                .add(BlockItemIds.RED_SANDSTONE)
                 .add(BlockItemIds.COAL_ORE)
                 .add(BlockItemIds.COPPER_ORE)
                 .add(BlockItemIds.DIAMOND_ORE)
@@ -68,29 +60,53 @@ public class MEOBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(BlockItemIds.IRON_ORE)
                 .add(BlockItemIds.LAPIS_ORE)
                 .add(BlockItemIds.REDSTONE_ORE)
-                .add(BlockItemIds.DEEPSLATE_COAL_ORE)
-                .add(BlockItemIds.DEEPSLATE_COPPER_ORE)
-                .add(BlockItemIds.DEEPSLATE_DIAMOND_ORE)
-                .add(BlockItemIds.DEEPSLATE_EMERALD_ORE)
-                .add(BlockItemIds.DEEPSLATE_GOLD_ORE)
-                .add(BlockItemIds.DEEPSLATE_IRON_ORE)
-                .add(BlockItemIds.DEEPSLATE_LAPIS_ORE)
-                .add(BlockItemIds.DEEPSLATE_REDSTONE_ORE);
+                .addTag(TOUGH_STONE_BLOCKS);
+
+        builder(FRAGILE_STONE_BLOCKS)
+                .add(BlockItemIds.SANDSTONE)
+                .add(BlockItemIds.RED_SANDSTONE)
+                .add(BlockItemIds.TUFF)
+                .add(BlockItemIds.CALCITE);
+
+        builder(STURDY_STONE_BLOCKS)
+                .add(BlockItemIds.STONE)
+                .add(MEOBlockItemIds.BREAKING_STONE)
+                .add(BlockItemIds.COBBLESTONE)
+                .add(BlockItemIds.GRANITE)
+                .add(BlockItemIds.ANDESITE)
+                .add(BlockItemIds.DIORITE)
+                .add(BlockItemIds.DRIPSTONE_BLOCK)
+                .add(BlockItemIds.POINTED_DRIPSTONE)
+                .addTag(STONE_ORES)
+                .addTag(TOXIC_BLOCKS);
+        builder(TOUGH_STONE_BLOCKS)
+                .add(BlockItemIds.DEEPSLATE)
+                .add(MEOBlockItemIds.BREAKING_DEEPSLATE)
+                .add(BlockItemIds.COBBLED_DEEPSLATE)
+                .add(BlockItemIds.OBSIDIAN)
+                .add(BlockItemIds.CRYING_OBSIDIAN)
+                .addTag(DEEPSLATE_ORES);
+
+        builder(FERTILE_SOILS)
+                .add(BlockItemIds.GRASS_BLOCK)
+                .add(BlockItemIds.FARMLAND);
         builder(DIRTY_BLOCKS)
                 .add(BlockItemIds.DIRT)
                 .add(BlockItemIds.COARSE_DIRT)
                 .add(BlockItemIds.DIRT_PATH)
-                .add(BlockItemIds.GRASS_BLOCK)
                 .add(BlockItemIds.MYCELIUM)
                 .add(BlockItemIds.PODZOL)
                 .add(BlockItemIds.ROOTED_DIRT)
                 .add(BlockItemIds.GRAVEL)
+                .add(BlockItemIds.SUSPICIOUS_GRAVEL)
                 .add(BlockItemIds.CLAY)
                 .add(BlockItemIds.MUD)
                 .add(BlockItemIds.SAND)
+                .add(BlockItemIds.SUSPICIOUS_SAND)
                 .add(BlockItemIds.RED_SAND)
                 .add(BlockItemIds.SOUL_SAND)
-                .add(BlockItemIds.SOUL_SOIL);
+                .add(BlockItemIds.SOUL_SOIL)
+                .addTag(FERTILE_SOILS);
 
         builder(STONE_ORES)
                 .add(BlockItemIds.COAL_ORE)
@@ -125,7 +141,8 @@ public class MEOBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(MEOBlockItemIds.BREAKING_CHERRY_LOG)
                 .add(MEOBlockItemIds.BREAKING_PALE_OAK_LOG)
                 .add(MEOBlockItemIds.BREAKING_WARPED_STEM)
-                .add(MEOBlockItemIds.BREAKING_CRIMSON_STEM);
+                .add(MEOBlockItemIds.BREAKING_CRIMSON_STEM)
+                .setReplace(false);
         builder(BlockTags.MINEABLE_WITH_AXE)
                 .add(MEOBlockItemIds.BREAKING_OAK_LOG)
                 .add(MEOBlockItemIds.BREAKING_SPRUCE_LOG)
@@ -137,65 +154,15 @@ public class MEOBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(MEOBlockItemIds.BREAKING_CHERRY_LOG)
                 .add(MEOBlockItemIds.BREAKING_PALE_OAK_LOG)
                 .add(MEOBlockItemIds.BREAKING_WARPED_STEM)
-                .add(MEOBlockItemIds.BREAKING_CRIMSON_STEM);
+                .add(MEOBlockItemIds.BREAKING_CRIMSON_STEM)
+                .setReplace(false);
 
         builder(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(MEOBlockItemIds.BREAKING_STONE)
-                .add(MEOBlockItemIds.BREAKING_DEEPSLATE);
+                .add(MEOBlockItemIds.BREAKING_DEEPSLATE)
+                .setReplace(false);
 
-        builder(WOOD_BLOCKS)
-                //LOGS
-                .add(BlockItemIds.OAK_LOG)
-                .add(BlockItemIds.SPRUCE_LOG)
-                .add(BlockItemIds.BIRCH_LOG)
-                .add(BlockItemIds.JUNGLE_LOG)
-                .add(BlockItemIds.ACACIA_LOG)
-                .add(BlockItemIds.DARK_OAK_LOG)
-                .add(BlockItemIds.MANGROVE_LOG)
-                .add(BlockItemIds.CHERRY_LOG)
-                .add(BlockItemIds.PALE_OAK_LOG)
-                .add(BlockItemIds.CRIMSON_STEM)
-                .add(BlockItemIds.WARPED_STEM)
-                .add(BlockItemIds.BAMBOO_BLOCK)
-
-                .add(BlockItemIds.STRIPPED_OAK_LOG)
-                .add(BlockItemIds.STRIPPED_SPRUCE_LOG)
-                .add(BlockItemIds.STRIPPED_BIRCH_LOG)
-                .add(BlockItemIds.STRIPPED_JUNGLE_LOG)
-                .add(BlockItemIds.STRIPPED_ACACIA_LOG)
-                .add(BlockItemIds.STRIPPED_DARK_OAK_LOG)
-                .add(BlockItemIds.STRIPPED_MANGROVE_LOG)
-                .add(BlockItemIds.STRIPPED_CHERRY_LOG)
-                .add(BlockItemIds.STRIPPED_PALE_OAK_LOG)
-                .add(BlockItemIds.STRIPPED_CRIMSON_STEM)
-                .add(BlockItemIds.STRIPPED_WARPED_STEM)
-                .add(BlockItemIds.STRIPPED_BAMBOO_BLOCK)
-
-                //WOODS
-                .add(BlockItemIds.OAK_WOOD)
-                .add(BlockItemIds.SPRUCE_WOOD)
-                .add(BlockItemIds.BIRCH_WOOD)
-                .add(BlockItemIds.JUNGLE_WOOD)
-                .add(BlockItemIds.ACACIA_WOOD)
-                .add(BlockItemIds.DARK_OAK_WOOD)
-                .add(BlockItemIds.MANGROVE_WOOD)
-                .add(BlockItemIds.CHERRY_WOOD)
-                .add(BlockItemIds.PALE_OAK_WOOD)
-                .add(BlockItemIds.CRIMSON_HYPHAE)
-                .add(BlockItemIds.WARPED_HYPHAE)
-
-                .add(BlockItemIds.STRIPPED_OAK_WOOD)
-                .add(BlockItemIds.STRIPPED_SPRUCE_WOOD)
-                .add(BlockItemIds.STRIPPED_BIRCH_WOOD)
-                .add(BlockItemIds.STRIPPED_JUNGLE_WOOD)
-                .add(BlockItemIds.STRIPPED_ACACIA_WOOD)
-                .add(BlockItemIds.STRIPPED_DARK_OAK_WOOD)
-                .add(BlockItemIds.STRIPPED_MANGROVE_WOOD)
-                .add(BlockItemIds.STRIPPED_CHERRY_WOOD)
-                .add(BlockItemIds.STRIPPED_PALE_OAK_WOOD)
-                .add(BlockItemIds.STRIPPED_CRIMSON_HYPHAE)
-                .add(BlockItemIds.STRIPPED_WARPED_HYPHAE)
-
+        builder(PROCESSED_WOOD_BLOCKS)
                 //BUTTONS
                 .add(BlockItemIds.OAK_BUTTON)
                 .add(BlockItemIds.SPRUCE_BUTTON)
@@ -250,6 +217,11 @@ public class MEOBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(BlockItemIds.CRIMSON_FENCE_GATE)
                 .add(BlockItemIds.WARPED_FENCE_GATE)
                 .add(BlockItemIds.BAMBOO_FENCE_GATE)
+
+                // BAMBOO MOSAIC
+                .add(BlockItemIds.BAMBOO_MOSAIC)
+                .add(BlockItemIds.BAMBOO_MOSAIC_STAIRS)
+                .add(BlockItemIds.BAMBOO_MOSAIC_SLAB)
 
                 //SIGN
                 .add(BlockItemIds.OAK_SIGN)
@@ -377,6 +349,13 @@ public class MEOBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
                 .add(BlockItemIds.LADDER)
                 .add(BlockItemIds.SCAFFOLDING)
                 .add(BlockItemIds.LECTERN)
+                .add(BlockItemIds.TRAPPED_CHEST)
+                .add(BlockItemIds.BEE_NEST)
+                .add(BlockItemIds.BEEHIVE)
+                .add(BlockItemIds.JUKEBOX)
+                .add(BlockItemIds.NOTE_BLOCK)
+                .add(BlockItemIds.LOOM)
+
                 .setReplace(true);
     }
 }

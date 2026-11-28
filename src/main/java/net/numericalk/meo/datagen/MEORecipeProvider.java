@@ -27,23 +27,6 @@ public class MEORecipeProvider extends FabricRecipeProvider {
             public void buildRecipes() {
                 HolderLookup.RegistryLookup<Item> itemLookup = registries.lookupOrThrow(Registries.ITEM);
 
-                shaped(RecipeCategory.MISC, MEOItems.FLINT_HATCHET, 1)
-                        .pattern("ft")
-                        .pattern(" s")
-                        .define('f', MEOItems.FLINT_FLAKE)
-                        .define('t', MEOItems.TWINE)
-                        .define('s', Items.STICK)
-                        .unlockedBy(getHasName(MEOItems.OAK_BARK), has(MEOItems.OAK_BARK))
-                        .save(output);
-                shaped(RecipeCategory.MISC, MEOItems.FLINT_PICK, 1)
-                        .pattern("ff")
-                        .pattern("ts")
-                        .define('f', MEOItems.FLINT_FLAKE)
-                        .define('t', MEOItems.TWINE)
-                        .define('s', Items.STICK)
-                        .unlockedBy(getHasName(MEOItems.OAK_BARK), has(MEOItems.OAK_BARK))
-                        .save(output);
-
                 shaped(RecipeCategory.MISC, MEOBlocks.CAMPFIRE_BASE, 1)
                         .pattern("bb")
                         .define('b', MEOItemTagProvider.LOG_BARKS)
